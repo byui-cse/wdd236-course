@@ -10,8 +10,9 @@ const resources = defineCollection({ loader: glob({ pattern: "**/*.{md,mdx}", ba
 const units = defineCollection({ loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/units" }), });
 const prepare = defineCollection({ loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/prepare" }), });
 const prove = defineCollection({ loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/prove" }), });
+const teacher = defineCollection({ loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/teacher" }), });
 
 
 
 // 4. Export a single `collections` object to register  your collection(s)
-export const collections = { ponder, resources, units, prepare, prove };
+export const collections = { ponder, resources, units, prepare, prove, teacher };

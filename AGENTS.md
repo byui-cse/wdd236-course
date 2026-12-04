@@ -21,7 +21,7 @@ No lint, test, or typecheck scripts are configured. Validate by building.
 
 ## Content Collections
 
-`src/content.config.ts` is the source of truth. Five collections, all using glob loaders (no Zod schemas):
+`src/content.config.ts` is the source of truth. Six collections, all using glob loaders (no Zod schemas):
 
 | Collection | Route             | Folder                  |
 | ---------- | ----------------- | ----------------------- |
@@ -30,6 +30,7 @@ No lint, test, or typecheck scripts are configured. Validate by building.
 | ponder     | `/ponder/[id]`    | `src/content/ponder`    |
 | resources  | `/resources/[id]` | `src/content/resources` |
 | units      | `/units/[id]`     | `src/content/units`     |
+| teacher    | `/teacher/[id]`   | `src/content/teacher`   |
 
 Route `id` = filename without extension. Do not add course-content schemas to legacy configuration files unless asked to migrate legacy content.
 
@@ -56,6 +57,11 @@ Route `id` = filename without extension. Do not add course-content schemas to le
 - `description`: string (required for index summaries)
 - `time`: string (recommended)
 - `aiUsage`: `green` | `yellow` | `red` (optional)
+
+### teacher
+
+- `title`: string (required)
+- `description`: string (required for index summaries)
 
 ### units
 

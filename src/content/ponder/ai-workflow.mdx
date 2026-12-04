@@ -1,7 +1,7 @@
 ---
-title: Ponder - From Learning Contract to AI-Assisted Development
-description: Turn a learning goal into a complete specification, use AI to generate a polished solution in stages, and gather evidence that the result is correct and that you understand it.
-time: 60-90 minutes for a first practice cycle; reuse throughout each contract
+title: Ponder - AI-Assisted Development, Part 1
+description: Turn a learning goal into a complete specification and use AI to generate a polished solution in stages.
+time: 30-60 minutes for a first practice cycle; reuse throughout each contract
 aiUsage: green
 ---
 
@@ -210,113 +210,6 @@ Apply or review the changes in your editor, then run the project locally. If cod
 
 If the project does not run, give the assistant the actual error message and relevant context. Avoid asking for a complete rewrite before investigating the cause.
 
-## 4. Inspect how the result works
+## Continue to Part 2
 
-Trace the parts responsible for the acceptance criteria and your guiding question. For the first contract, find where the element is registered, which lifecycle callbacks run, where attributes are read, and where each token is used. For a later async feature, trace the request, response processing, and interface states.
-
-Use AI to support this investigation:
-
-```text
-Help me understand [specific behavior] in [relevant code].
-Point to the elements, declarations, or functions responsible and explain how
-they interact. Suggest one small change I could investigate in browser tools.
-Leave the outcome for me to predict before you explain it. Do not edit files.
-```
-
-Check explanations against the actual code, browser evidence, and relevant documentation. An explanation can sound convincing while describing code that is not present. If you cannot follow a section, ask about that section or request a simpler implementation that still meets the specification.
-
-Pause here if the result is too large or unfamiliar to investigate. More generated code will usually make that difficulty worse.
-
-For a guided first investigation, use [Reading and Explaining AI Generated Code](../reading-ai-generated-code/). It follows this same trail card through its Save interaction, introduces the Code Literacy Coach skill, and helps you build a map supported by code and browser observations.
-
-### Review for typical AI mistakes
-
-Generated code often runs and still has problems. Check each stage for:
-
-- **Invented or outdated APIs:** methods, properties, or attributes that do not exist, or that come from a framework you are not using.
-- **Missing states and edge cases:** only the happy path was implemented.
-- **Accessibility gaps:** missing names, broken focus, mouse-only behavior, or state that does not update.
-- **Unrequested changes:** extra features, new dependencies, or edits to unrelated files.
-- **Weak tests:** tests that pass because they assert almost nothing, or that duplicate the implementation.
-- **Skipped requirements:** acceptance criteria that were quietly dropped or reinterpreted.
-- **Unnecessary complexity:** code that is hard to read, understand, or maintain, or that does not follow your project conventions.
-
-Compare the code against your specification line by line, and against documentation for anything you are not sure exists. Record what you find. It is evidence for the AI oversight competency.
-
-## 5. Test the specification and try to break the result
-
-Start with a normal user task, then check every acceptance criterion and the challenges you planned. Before each investigation, record your own prediction. AI may suggest additional cases, but make your prediction before asking it to explain the expected outcome.
-
-For the first contract, remove an attribute, give the card a name three times as long, change an attribute after the card is on the page, click the save button repeatedly, and use the card with only the keyboard. Predict what will render and which callback will run, then check what actually happens. Inspect the element and its computed styles to explain unexpected behavior. For a later async feature, test an unavailable service or unexpected response as well as a successful request.
-
-Keep notes brief:
-
-| Challenge | My prediction before testing | Observed result and evidence | Change or learning | Verification and remaining uncertainty |
-| --- | --- | --- | --- | --- |
-| [condition I changed] | [what I expect and why] | [what actually happened] | [explanation or repair] | [what I rechecked and what is still unknown] |
-
-Run the automated tests and manually check relevant behavior in the browser. Confirm that the tests would fail if the behavior broke. A passing test or a successful build does not establish that the component works for a person using it. An assistant's claim that something “passes” is only useful when you know what was checked and can inspect the evidence.
-
->Not everything can be tested automatically. For example, you cannot check that a focus ring is visible or that text meets contrast requirements with a unit test. You can check the computed styles in the browser and compare them to your token values, but you cannot check that a person can read the text. You can check that a button has an accessible name, but you cannot check that a screen reader reads it correctly. You can check that a headline shows up, but not that is shows up well in cases where it is really long or in a different language. You can check that a button dispatches an event, but not that the event is handled correctly by the rest of the application. You can check that a component renders, but not that it is usable on a small screen or with a slow network.
-
->The long headline is a good example of a case that must be checked manually. You can check that the text wraps and does not overlap other content, but you cannot check that it is still readable or that it does not make the card too tall to fit in a small viewport. 
->
->As you are manually testing this you can make corrections, but you will probably run into a length when exceeded you just can't make it work!  What should you do? How much control do you have over that length? Is it something that a user provides? Is it acceptable to truncate it? Should you set a max length in the form when the user enters it?  These are all questions you should be able to answer in your specification and that will determine how you handle the long headline in the implementation.
-
-You do not need to find a failure in every check. Explain what each successful check establishes and what it leaves untested. See [Try to break your work](../contract-review/#try-to-break-your-work) for peer-review preparation guidance.
-
-## 6. Revise using evidence
-
-When something fails, describe the expected behavior, the observed behavior, and how to reproduce it. Include the evidence you gathered and a hypothesis when you have one. Ask for a focused repair.
-
-```text
-This acceptance criterion is not met: [criterion].
-To reproduce it: [steps and conditions].
-Expected behavior: [expectation].
-Observed behavior: [result].
-Evidence: [relevant code, browser inspection, or error message].
-My current hypothesis: [possible cause, or say I am unsure].
-
-Help me investigate the cause and propose the smallest appropriate repair.
-Explain why the repair addresses it. Keep the other acceptance criteria intact
-and identify what I should recheck afterward.
-```
-
-Review the repair and repeat the failing check. Check normal behavior and related criteria too: a change that fixes one condition can break another. Then try another relevant variation to see whether your explanation still holds.
-
-If repeated repairs do not help, stop the generation cycle. Reduce the example, inspect the relevant mechanism, consult documentation, or ask a peer or instructor for help. If you discover that the requirement itself needs to change, revise the specification explicitly. Record contract changes when they affect the agreed learning outcome or evidence.
-
-## 7. Explain what you learned and prepare for review
-
-Return to your guiding question and answer it in your own words, using the evidence you gathered. Identify an important decision, a challenge, what became more stable, and any remaining uncertainty. Be ready to show the relevant code and browser behavior.
-
-Add a short note alongside your existing evidence:
-
-```md
-Contract and guiding question:
-Specification and relevant project files:
-
-My explanation, supported by investigation results:
-
-One consequential AI suggestion I accepted, changed, or rejected, and why:
-
-What I verified and what remains uncertain:
-
-My next step:
-```
-
-You do not need to submit a transcript of the entire AI conversation. Keep the specification, useful investigation notes, and the evidence needed for your contract and [peer review](../contract-review/). Reuse existing notes rather than writing the same account twice.
-
-You can ask AI to quiz you about the work, but attempt your own explanation before reading its answer. Being able to repeat an explanation is different from predicting or adapting the behavior yourself.
-
-## You are ready for peer review when
-
-- Your deliverable is complete and polished, addresses the agreed contract slices, and has a specification that covers the whole problem.
-- You can locate and explain the code responsible for important behavior.
-- Every acceptance criterion has been checked, and you have recorded predictions and observations from meaningful challenges.
-- Any repairs have been verified, including checks of normal behavior.
-- You can answer your guiding question with evidence and identify the limits of your checks.
-- You have recorded what the AI got wrong or left out, and how you found it.
-- Unresolved findings and the next step are recorded honestly.
-
-Use these results to plan your next cycle. That may mean another deliverable, a deeper investigation, or a revised contract. The [competency pass-off](../competency-pass-off-new/) will ask you to connect this work to the broader competency and demonstrate that you can explain and adapt it.
+After you have reviewed and run the staged implementation, continue with [AI-Assisted Development, Part 2](../ai-workflow-2/). In Part 2, you will inspect how the result works, test and challenge it, revise it using evidence, and explain what you learned.

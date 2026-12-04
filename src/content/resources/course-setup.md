@@ -28,7 +28,9 @@ You can tell whether you already have Git by opening a terminal (Mac) or CMD pro
 
 ### **04** Download the Course code
 
-Download some starter code for the course and setup a new GitHub repo for the new folder. [course starter code](/files/wdd236.zip)
+Download some starter code for the course and extract it. [course starter code](/files/wdd236.zip)
+
+Setup a new GitHub repo for the new folder (wdd236) and enable github Pages [Github setup](https://byui-cit.github.io/learning-modules/modules/general/hosting-git-gihub/)
 
 ### **05** OpenAI Education
 
